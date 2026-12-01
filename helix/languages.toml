@@ -66,6 +66,20 @@ language-servers = ["ty", "ruff"]
 name = "python"
 rulers = [88]
 
+[[language]]
+auto-format = true
+comment-token = "#"
+file-types = ["roc"]
+indent = {tab-width = 4, unit = "    "}
+language-servers = ["roc"]
+name = "roc"
+scope = "source.roc"
+shebangs = ["roc"]
+
+[language-server.roc]
+args = ["experimental-lsp"]
+command = "roc"
+
 [language-server.ruff]
 args = ["server"]
 command = "ruff"
