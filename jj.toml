@@ -8,6 +8,7 @@ name = "Lucas Pickering"
 abn = ["abandon"]
 bk = ["bookmark"]
 dup = ["duplicate"]
+dupe = ["duplicate"]
 l = {definition = ["log", "-r", "root()..@"], doc = "log all history"}
 ld.definition = ["log", "-r", "dangling() | parents(roots(trunk()..heads(dangling())))"] # Dangling + shared commit w/ trunk()
 ld.doc = "log dangling"
