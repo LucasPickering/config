@@ -85,6 +85,7 @@ args = ["server"]
 command = "ruff"
 
 [language-server.rust-analyzer.config]
+cargo.features = "all"
 cargo.targetDir = true
 check.command = "clippy"
 imports.granularity = "crate"
