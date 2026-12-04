@@ -22,6 +22,7 @@ alias kgp='kubectl get pods'
 alias kl='kubectl logs --follow'
 alias m="mise"
 alias npx="npx --no-install"
+alias nv="nvim"
 alias pasta="paste" # Extremely important
 alias repeat="~/.config/fish/functions/repeat.py"
 alias repl="evcxr" # I just cannot remember this command
@@ -34,7 +35,6 @@ alias y="yazi"
 alias z="zig"
 
 set -Ux HOMEBREW_NO_AUTO_UPDATE 1
-set -Ux VIMINIT "source ~/.vim/vimrc"
 set -gx EDITOR hx
 set -gx SUDO_EDITOR hx
 source ~/.config/fish/functions/custom.fish

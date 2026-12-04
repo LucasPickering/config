@@ -57,10 +57,6 @@ delete_and_link ~/.config/mise/config.toml mise_config.toml
 echo "Initializing slumber..."
 delete_and_link (slumber config --path) slumber.yml
 
-# Vim
-echo "Initializing Vim..."
-delete_and_link ~/.vim vim
-
 # Psql
 echo "Initializing psql..."
 delete_and_link ~/.psqlrc psqlrc
