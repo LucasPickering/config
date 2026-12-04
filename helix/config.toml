@@ -88,9 +88,8 @@ C-A-l = "jump_view_right"
 [keys.normal."`"]
 # Commit commands echo to the status line because it forces helix to wait
 # for it to finish before reloading
-b = ":echo %sh{git blame -L %{cursor_line},+1 %{buffer_name}}"
-c = [":echo %sh{git commit -am 'WIP'}", ":reload-all"]
-d = ":! git diff"
-n = [":echo %sh{jj squash}", ":reload-all"]
+c = [":echo %sh{jj new}", ":reload-all"]
+d = ":! jj diff"
+q = [":echo %sh{jj squash -u}", ":reload-all"]
 s = ":! jj status"
-t = ":! git todo"
+t = ":! jj todo"
