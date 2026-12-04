@@ -1,78 +1,124 @@
 [[language]]
 name = "git-commit"
+#
 soft-wrap.enable = true
 soft-wrap.wrap-at-text-width = true
 soft-wrap.wrap-indicator = ""
 
+#####
+
 [[language]]
-file-types = ["gitconfig", {glob = "gitconfig"}]
 name = "git-config"
+#
+file-types = ["gitconfig", {glob = "gitconfig"}]
+
+#####
 
 [[language]]
-file-types = ["ghostty", {glob = "ghostty/config"}]
 name = "ghostty"
+#
+file-types = ["ghostty", {glob = "ghostty/config"}]
+
+#####
 
 [[language]]
+name = "html"
+#
 auto-format = true
 formatter = {command = "dprint", args = ["fmt", "--stdin", "html"]}
-name = "html"
+
+#####
 
 [[language]]
+name = "javascript"
+#
 auto-format = true
 formatter = {command = "dprint", args = ["fmt", "--stdin", "js"]}
 language-servers = ["deno-lsp"]
-name = "javascript"
+
+#####
 
 [[language]]
+name = "jinja"
+#
 auto-format = false
 formatter = {command = "dprint", args = ["fmt", "--stdin", "html"]}
-name = "jinja"
+
+#####
 
 [[language]]
 name = "jjdescription"
+#
 soft-wrap.enable = true
 soft-wrap.wrap-at-text-width = true
 soft-wrap.wrap-indicator = ""
+
+#####
 
 [[language]]
 formatter = {command = "dprint", args = ["fmt", "--stdin", "json"]}
 name = "json"
 
+#####
+
 [[language]]
 formatter = {command = "dprint", args = ["fmt", "--stdin", "json"]}
 name = "jsonc"
 
+#####
+
 [[language]]
+name = "kdl"
+#
 auto-format = true
 indent = {tab-width = 2, unit = "    "}
 language-servers = ["kdl-lsp"]
-name = "kdl"
 
 [language-server.kdl-lsp]
 command = "kdl-lsp"
 
+#####
+
 [[language]]
+name = "markdown"
+#
 auto-format = true
 comment-tokens = ["-"] # Continue list on newline
 formatter = {command = "dprint", args = ["fmt", "--stdin", "md"]}
-name = "markdown"
 soft-wrap.enable = true
 soft-wrap.wrap-at-text-width = false
 soft-wrap.wrap-indicator = ""
 
-[[language]]
-auto-format = true
-language-servers = ["ty", "ruff"]
-name = "python"
-rulers = [88]
+#####
 
 [[language]]
+name = "miseconfig"
+#
+auto-format = true
+
+#####
+
+[[language]]
+name = "python"
+#
+auto-format = true
+language-servers = ["ty", "ruff"]
+rulers = [88]
+
+[language-server.ruff]
+args = ["server"]
+command = "ruff"
+
+#####
+
+[[language]]
+name = "roc"
+#
 auto-format = true
 comment-token = "#"
 file-types = ["roc"]
 indent = {tab-width = 4, unit = "    "}
 language-servers = ["roc"]
-name = "roc"
 scope = "source.roc"
 shebangs = ["roc"]
 
@@ -80,9 +126,7 @@ shebangs = ["roc"]
 args = ["experimental-lsp"]
 command = "roc"
 
-[language-server.ruff]
-args = ["server"]
-command = "ruff"
+#####
 
 [language-server.rust-analyzer.config]
 cargo.features = "all"
@@ -99,7 +143,11 @@ references.excludeTests = true
 rustfmt.extraArgs = ["+nightly"]
 workspace.symbol.search.excludeImports = true
 
+#####
+
 [[language]]
+name = "toml"
+#
 auto-format = true
 formatter = {command = "taplo", args = [
   "format",
@@ -110,46 +158,37 @@ formatter = {command = "taplo", args = [
   "-o=reorder_keys=true",
   "-",
 ]}
-name = "toml"
+
+#####
 
 [[language]]
-file-types = ["txt"]
 name = "text"
+#
+file-types = ["txt"]
 scope = "text.text"
 soft-wrap.enable = true
 soft-wrap.wrap-at-text-width = true
 soft-wrap.wrap-indicator = ""
 
+#####
+
 [[language]]
+name = "tsx"
+#
 auto-format = true
 formatter = {command = "dprint", args = ["fmt", "--stdin", "ts"]}
 language-servers = ["deno-lsp"]
-name = "tsx"
+
+#####
 
 [[language]]
+name = "typst"
+#
 auto-format = true
 formatter = {command = "typstyle"}
-name = "typst"
 soft-wrap.enable = true
 soft-wrap.wrap-at-text-width = true
 soft-wrap.wrap-indicator = ""
-
-[[language]]
-auto-format = true
-formatter = {command = "dprint", args = ["fmt", "--stdin", "ts"]}
-language-servers = ["deno-lsp"]
-name = "typescript"
-
-[language-server.deno-lsp]
-args = ["lsp"]
-command = "deno"
-
-[language-server.deno-lsp.config.deno]
-enable = true
-
-[language-server.terraform-ls]
-args = ["serve"]
-command = "tofu-ls"
 
 [language-server.tinymist.config]
 preview.background.args = [
@@ -158,3 +197,25 @@ preview.background.args = [
   "--open",
 ]
 preview.background.enabled = true
+
+#####
+
+[[language]]
+name = "typescript"
+#
+auto-format = true
+formatter = {command = "dprint", args = ["fmt", "--stdin", "ts"]}
+language-servers = ["deno-lsp"]
+
+[language-server.deno-lsp]
+args = ["lsp"]
+command = "deno"
+
+[language-server.deno-lsp.config.deno]
+enable = true
+
+#####
+
+[language-server.terraform-ls]
+args = ["serve"]
+command = "tofu-ls"
